@@ -249,8 +249,8 @@ body {
 
 <script>
 const ALL_ALLERGENS = [
-  'GLUTEN (WHEAT)','GLUTEN (BARLEY)','CRUSTACEANS','EGGS','FISH',
-  'MILK','MUSTARD','NUTS','PEANUTS','SESAME SEEDS','SOYA',
+  'GLUTEN (WHEAT)','GLUTEN (BARLEY)', 'GULTEN(REY)', 'GLUTEN(OATS)','CRUSTACEANS','EGGS','FISH',
+  'MILK','LUOIN','MUSTARD','NUTS','PEANUTS','SESAME SEEDS','SOYA',
   'SULPHUR DIOXIDE','CELERY','MOLLUSCS'
 ];
 
@@ -260,7 +260,7 @@ const CATEGORIES = [
   { id: 'rolls',   name: 'Fresh Rolls', icon: '🍱' },
   { id: 'salad',   name: 'Salad & Sides', icon: '🥗' },
   { id: 'dessert', name: 'Dessert',     icon: '🍡' },
-  { id: 'side',    name: 'Hot Sides',   icon: '🍤' },
+  { id: 'side',    name: 'Sides',   icon: '🍤' },
 ];
 
 const MENU = {
@@ -270,10 +270,12 @@ const MENU = {
     {name:'Kimchi Kimbap',kcal:473,desc:'10 large pcs of Korean seaweed rice roll filled with stir-fried kimchi alongside fresh vegetables and healthy fillings.',contains:['GLUTEN (WHEAT)','SULPHUR DIOXIDE','SOYA','FISH','CRUSTACEANS','EGGS'],may:['GLUTEN (BARLEY)']},
     {name:'Bulgogi Kimbap',kcal:587,desc:'10 large pcs of Korean seaweed rice roll filled with our specially marinated stir-fried beef bulgogi.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS','SULPHUR DIOXIDE','CRUSTACEANS','EGGS','FISH'],may:['GLUTEN (BARLEY)']},
     {name:'Japchae',kcal:298,desc:'A savoury, slightly sweet dish of stir-fried glass noodles with mixed vegetables — a Korean classic.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS'],may:[]},
-    {name:'Kimchi',kcal:44,desc:'Traditional Korean fermented napa cabbage with a bold, spicy kick — tangy, umami-rich, and full of probiotic goodness.',contains:['FISH'],may:[]},
-    {name:'Prawn Katsu Udon',kcal:301,desc:'Classic Japanese udon noodles in a clear, savoury dashi broth, topped with crispy prawn katsu, garnished with crab, seaweed and spring onions.',contains:['GLUTEN (WHEAT)','SOYA','CRUSTACEANS','FISH','EGGS'],may:[]},
-    {name:'Chicken Katsu Udon',kcal:567,desc:'Our signature crispy breaded chicken cutlets served over classic Japanese udon noodles in a clear, savoury dashi broth, garnished with seaweed and spring onions.',contains:['GLUTEN (WHEAT)','SOYA','FISH','EGGS'],may:[]},
-    {name:'Kake Udon',kcal:284,desc:'Classic Japanese udon noodles in a clear, savoury dashi broth, garnished simply with seaweed and spring onions.',contains:['GLUTEN (WHEAT)','SOYA','FISH'],may:[]},
+    {name:'Kimchi Fried Rice',kcal:532,desc:'Fluffy rice stir-fried with kimchi, soy sauce, sesame oil, and spring onions — bold, tangy, and comforting.',contains:['FISH','CRUSTACEANS','SOYA','EGGS','MUSTARD','GLUTEN (WHEAT)','GLUTEN (BARLEY)','SESAME SEEDS'],may:['MILK','NUTS','PEANUTS']},
+    {name:'Korean Chilli Chicken',kcal:170,desc:'Grilled chicken thighs stir-fried in a spicy, Gochujang-based Korean sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
+    {name:'Korean Chilli Pork',kcal:262,desc:'Tender pork stir-fried in a spicy, Gochujang-based Korean sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
+    {name:'Beef Bulgogi',kcal:368,desc:'Tender ribeye immersed in our signature pear marinade.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS'],may:[]},
+    {name:'Korean Galbi Jjim',kcal:438,desc:'Slow-braised Korean-style beef short ribs, served melt-in-your-mouth tender.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS'],may:[]},
+       
   ],
   bowl: [
     {name:'Chicken Katsu Curry',kcal:394,desc:'Our signature hand-cut, crispy breaded chicken cutlets, served with rich, aromatic curry sauce.',contains:['GLUTEN (WHEAT)','EGGS','SOYA'],may:['MILK','SULPHUR DIOXIDE']},
@@ -284,14 +286,15 @@ const MENU = {
     {name:'Pumpkin Katsu Curry',kcal:477,desc:'Crispy pumpkin katsu sliced and served with our rich, aromatic Kokoro signature curry sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:['EGGS','MILK','SULPHUR DIOXIDE']},
     {name:'Potato Katsu Curry',kcal:448,desc:'Crispy breaded potato patty served with our rich, aromatic Kokoro signature curry sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:['EGGS','MILK','SULPHUR DIOXIDE']},
     {name:'Tofu Katsu Curry',kcal:662,desc:'Crispy breaded tofu mouthfuls served with our rich, aromatic Kokoro signature curry sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:['EGGS','MILK','SULPHUR DIOXIDE']},
-    {name:'Korean Chilli Chicken',kcal:170,desc:'Grilled chicken thighs stir-fried in a spicy, Gochujang-based Korean sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
-    {name:'Korean Chilli Pork',kcal:262,desc:'Tender pork stir-fried in a spicy, Gochujang-based Korean sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
-    {name:'Beef Bulgogi',kcal:368,desc:'Tender ribeye immersed in our signature pear marinade.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS'],may:[]},
-    {name:'Korean Galbi Jjim',kcal:438,desc:'Slow-braised Korean-style beef short ribs, served melt-in-your-mouth tender.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS'],may:[]},
     {name:'Steamed Rice',kcal:360,desc:'A simple, comforting plain rice that pairs well with any dish.',contains:[],may:[]},
     {name:'Egg Fried Rice',kcal:440,desc:'Fluffy rice stir-fried with egg, soy sauce, and spring onion.',contains:['SOYA','SESAME SEEDS','GLUTEN (WHEAT)','EGGS'],may:[]},
-    {name:'Kimchi Fried Rice',kcal:532,desc:'Fluffy rice stir-fried with kimchi, soy sauce, sesame oil, and spring onions — bold, tangy, and comforting.',contains:['FISH','CRUSTACEANS','SOYA','EGGS','MUSTARD','GLUTEN (WHEAT)','GLUTEN (BARLEY)','SESAME SEEDS'],may:['MILK','NUTS','PEANUTS']},
     {name:'Vegetable Noodles',kcal:365,desc:'Noodles tossed in our signature sauce with sliced vegetables — savoury and fresh.',contains:['GLUTEN (WHEAT)','CELERY','SOYA'],may:['FISH','MOLLUSCS','MUSTARD','SESAME SEEDS','SULPHUR DIOXIDE']},
+    {name:'Prawn Katsu Udon',kcal:301,desc:'Classic Japanese udon noodles in a clear, savoury dashi broth, topped with crispy prawn katsu, garnished with crab, seaweed and spring onions.',contains:['GLUTEN (WHEAT)','SOYA','CRUSTACEANS','FISH','EGGS'],may:[]},
+    {name:'Chicken Katsu Udon',kcal:567,desc:'Our signature crispy breaded chicken cutlets served over classic Japanese udon noodles in a clear, savoury dashi broth, garnished with seaweed and spring onions.',contains:['GLUTEN (WHEAT)','SOYA','FISH','EGGS'],may:[]},
+    {name:'Kake Udon',kcal:284,desc:'Classic Japanese udon noodles in a clear, savoury dashi broth, garnished simply with seaweed and spring onions.',contains:['GLUTEN (WHEAT)','SOYA','FISH'],may:[]},
+    {name:'Soy Chicken Wings',kcal:606,desc:'Crispy Korean fried chicken wings glazed in a sweet soy marinade. Served in sets of 3.',contains:['GLUTEN (WHEAT)','SOYA','EGGS'],may:[]},
+    {name:'Kokoro Chicken Wings',kcal:701,desc:'Crispy Korean fried chicken wings coated in our house-blend spice. Served in sets of 3.',contains:['GLUTEN (WHEAT)','EGGS'],may:[]},
+
   ],
   rolls: [
     {name:'All Salmon Love',kcal:617,desc:'The perfect sushi set with omega-3 rich 8 pcs salmon & avo maki, 5 pcs salmon nigiri & 2 pcs of salmon sashimi, served with edamame.',contains:['EGGS','MUSTARD','GLUTEN (WHEAT)','GLUTEN (BARLEY)','SOYA','FISH'],may:['CELERY','MILK','NUTS','PEANUTS','SESAME SEEDS','SULPHUR DIOXIDE']},
@@ -309,39 +312,44 @@ const MENU = {
     {name:'Inari Pocket',kcal:219,desc:'2 sweet and savoury deep-fried tofu pockets, stuffed with sushi rice.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS','MUSTARD'],may:['GLUTEN (BARLEY)','SULPHUR DIOXIDE','FISH']},
     {name:'Tobiko Delight Pocket',kcal:217,desc:'A fresh twist on Inari Pocket — topped with tobiko for a delicate pop and crunch finish.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS','MUSTARD','FISH'],may:['GLUTEN (BARLEY)','SULPHUR DIOXIDE']},
     {name:'Salmon & Avo Harmony Inari',kcal:263,desc:'A fresh twist on Inari Pocket — crowned with salmon, avocado and tobiko for a smooth, rich and balanced bite.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS','MUSTARD','FISH'],may:['GLUTEN (BARLEY)','SULPHUR DIOXIDE']},
-    {name:'Chilli Chicken Onigiri',kcal:236,desc:'Fragrant rice fully mixed with spicy chilli chicken, shaped into a bold, flavour-packed rice ball wrapped in seaweed.',contains:['GLUTEN (WHEAT)','SOYA'],may:['GLUTEN (BARLEY)','SULPHUR DIOXIDE','FISH']},
-    {name:'Crabstick, Tobiko & Mayo Onigiri',kcal:185,desc:'Flaky crabstick and mayo blend with crunchy tobiko in soft rice with a furikake edge, wrapped in seaweed.',contains:['GLUTEN (WHEAT)','GLUTEN (BARLEY)','SOYA','EGGS','MUSTARD','FISH','CRUSTACEANS','SESAME SEEDS'],may:['MILK','PEANUTS','SULPHUR DIOXIDE']},
-    {name:'Tuna, Tobiko & Mayo Onigiri',kcal:212,desc:'Tuna mayo and popping tobiko in soft rice with a furikake edge, wrapped in seaweed — a classic with a twist.',contains:['GLUTEN (WHEAT)','GLUTEN (BARLEY)','SOYA','EGGS','MUSTARD','FISH','SESAME SEEDS'],may:['MILK','PEANUTS','CRUSTACEANS','SULPHUR DIOXIDE','NUTS']},
-    {name:'Chilli Pork & Egg Fried Rice Onigiri',kcal:265,desc:'Fiery chilli-spiced pork and savoury egg fried rice, shaped into a handheld rice ball wrapped in seaweed.',contains:['GLUTEN (WHEAT)','SOYA','EGGS','SESAME SEEDS'],may:[]},
+  
   ],
   salad: [
     {name:'Edamame',kcal:178,desc:'Steamed soybeans in the pod, lightly salted — naturally high in protein and irresistibly moreish.',contains:['SOYA'],may:[]},
     {name:'Seaweed Salad',kcal:153,desc:'A refreshing mix of marinated seaweed tossed in a light sesame dressing.',contains:['SESAME SEEDS','SOYA'],may:['GLUTEN (WHEAT)','MUSTARD']},
+    {name:'Kimchi',kcal:44,desc:'Traditional Korean fermented napa cabbage with a bold, spicy kick — tangy, umami-rich, and full of probiotic goodness.',contains:['FISH'],may:[]},
     {name:'Chicken Katsu Salad',kcal:449,desc:'Crispy chicken katsu slices on a bed of salad, drizzled with sweet chilli mayo and tonkatsu sauce.',contains:['EGGS','MUSTARD','GLUTEN (WHEAT)','GLUTEN (BARLEY)','SOYA'],may:['CELERY','FISH','MOLLUSCS','SESAME SEEDS','SULPHUR DIOXIDE','MILK','NUTS','PEANUTS']},
-    {name:'Chicken Gyoza',kcal:150,desc:'5 steamed chicken gyoza, served with our signature dipping sauce.',contains:['GLUTEN (WHEAT)','SESAME SEEDS','SOYA'],may:['FISH','CRUSTACEANS','EGGS','MOLLUSCS']},
-    {name:'Shrimp Gyoza',kcal:197,desc:'4 steamed shrimp gyoza, served with our signature dipping sauce.',contains:['GLUTEN (WHEAT)','CRUSTACEANS','SOYA','SESAME SEEDS'],may:['PEANUTS','NUTS']},
-    {name:'Vegetable Gyoza',kcal:125,desc:'4 steamed veggie gyoza, served with our signature dipping sauce.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS'],may:[]},
-    {name:'Buchu (Chive) Jeon',kcal:158,desc:'3 pcs of crispy Korean pancake with fresh chives and a savoury flavour.',contains:['GLUTEN (WHEAT)','SOYA'],may:['CRUSTACEANS','EGGS','FISH','NUTS','MILK','SESAME SEEDS','SULPHUR DIOXIDE','MOLLUSCS']},
-    {name:'Kimchi Jeon',kcal:175,desc:'3 pcs of crispy Korean pancake with tangy, lightly spicy kimchi.',contains:['GLUTEN (WHEAT)','SOYA'],may:['CRUSTACEANS','EGGS','FISH','NUTS','MILK','SESAME SEEDS','SULPHUR DIOXIDE','MOLLUSCS']},
+   
   ],
   dessert: [
     {name:'Cheesecake',kcal:150,desc:'Soft & fluffy Korean style cheesecake by Cafe Snow.',contains:['GLUTEN (WHEAT)','EGGS','MILK'],may:[]},
     {name:'Custard Dorayaki',kcal:162,desc:'A soft and fluffy Japanese pancake sandwich filled with custard cream — a decadent twist on the classic sweet treat.',contains:['GLUTEN (WHEAT)','EGGS','MILK'],may:[]},
     {name:'Chocolate Dorayaki',kcal:260,desc:'A soft and fluffy Japanese pancake sandwich filled with chocolate cream — a decadent twist on the classic sweet treat.',contains:['GLUTEN (WHEAT)','EGGS','MILK','SOYA'],may:['MUSTARD','NUTS','SESAME SEEDS','SULPHUR DIOXIDE']},
     {name:'Mochi',kcal:255,desc:'Chewy, soft Japanese rice cake with a traditional sweet red bean filling — a delightful bite-sized treat.',contains:['NUTS'],may:['GLUTEN (WHEAT)','MILK','SESAME SEEDS','SOYA']},
+  
   ],
   side: [
-    {name:'Fried Chicken Gyoza',kcal:58,desc:'2 crispy fried chicken gyoza.',contains:['GLUTEN (WHEAT)','SESAME SEEDS','SOYA'],may:['FISH','CRUSTACEANS','EGGS','MOLLUSCS']},
-    {name:'Prawn Katsu',kcal:95,desc:'3 crispy panko-breaded prawn tempura.',contains:['GLUTEN (WHEAT)','CRUSTACEANS','SOYA'],may:[]},
-    {name:'Chicken Katsu',kcal:207,desc:'1 pc of our signature hand-cut, crispy breaded chicken cutlet.',contains:['GLUTEN (WHEAT)','EGGS'],may:[]},
-    {name:'Vegetable Spring Roll',kcal:270,desc:'3 crispy vegetable spring rolls.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
-    {name:'Pumpkin Korokke',kcal:290,desc:'3 sweet & savoury crispy panko-breaded pumpkin korokke.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
-    {name:'Potato Korokke',kcal:261,desc:'3 sweet & savoury crispy panko-breaded potato korokke.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
-    {name:'Katsu Bun',kcal:239,desc:'Deep fried crispy bread filled with Japanese curry sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:['SESAME SEEDS']},
-    {name:'Soy Chicken Wings',kcal:606,desc:'Crispy Korean fried chicken wings glazed in a sweet soy marinade. Served in sets of 3.',contains:['GLUTEN (WHEAT)','SOYA','EGGS'],may:[]},
-    {name:'Kokoro Chicken Wings',kcal:701,desc:'Crispy Korean fried chicken wings coated in our house-blend spice. Served in sets of 3.',contains:['GLUTEN (WHEAT)','EGGS'],may:[]},
+    {name:'Fried Chicken Gyoza (2pcs)',kcal:58,desc:'2 crispy fried chicken gyoza.',contains:['GLUTEN (WHEAT)','SESAME SEEDS','SOYA'],may:['FISH','CRUSTACEANS','EGGS','MOLLUSCS']},
+    {name:'Prawn Katsu (3pcs)',kcal:95,desc:'3 crispy panko-breaded prawn tempura.',contains:['GLUTEN (WHEAT)','CRUSTACEANS','SOYA'],may:[]},
+    {name:'Chicken Katsu (1pc)',kcal:207,desc:'1 pc of our signature hand-cut, crispy breaded chicken cutlet.',contains:['GLUTEN (WHEAT)','EGGS'],may:[]},
+    {name:'Vegetable Spring Roll (3pcs)',kcal:270,desc:'3 crispy vegetable spring rolls.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
+    {name:'Pumpkin Korokke (3pcs)',kcal:290,desc:'3 sweet & savoury crispy panko-breaded pumpkin korokke.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
+    {name:'Potato Korokke (3pcs)',kcal:261,desc:'3 sweet & savoury crispy panko-breaded potato korokke.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
+    {name:'Katsu Bun (1pc)',kcal:239,desc:'Deep fried crispy bread filled with Japanese curry sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:['SESAME SEEDS']},
     {name:'Curry Sauce',kcal:228,desc:'Our signature KOKORO aromatic curry sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:['EGGS','MILK']},
+    
+    {name:'Chilli Chicken Onigiri',kcal:236,desc:'Fragrant rice fully mixed with spicy chilli chicken, shaped into a bold, flavour-packed rice ball wrapped in seaweed.',contains:['GLUTEN (WHEAT)','SOYA'],may:['GLUTEN (BARLEY)','SULPHUR DIOXIDE','FISH']},
+    {name:'Crabstick, Tobiko & Mayo Onigiri',kcal:185,desc:'Flaky crabstick and mayo blend with crunchy tobiko in soft rice with a furikake edge, wrapped in seaweed.',contains:['GLUTEN (WHEAT)','GLUTEN (BARLEY)','SOYA','EGGS','MUSTARD','FISH','CRUSTACEANS','SESAME SEEDS'],may:['MILK','PEANUTS','SULPHUR DIOXIDE']},
+    {name:'Tuna, Tobiko & Mayo Onigiri',kcal:212,desc:'Tuna mayo and popping tobiko in soft rice with a furikake edge, wrapped in seaweed — a classic with a twist.',contains:['GLUTEN (WHEAT)','GLUTEN (BARLEY)','SOYA','EGGS','MUSTARD','FISH','SESAME SEEDS'],may:['MILK','PEANUTS','CRUSTACEANS','SULPHUR DIOXIDE','NUTS']},
+    {name:'Chilli Pork & Egg Fried Rice Onigiri',kcal:265,desc:'Fiery chilli-spiced pork and savoury egg fried rice, shaped into a handheld rice ball wrapped in seaweed.',contains:['GLUTEN (WHEAT)','SOYA','EGGS','SESAME SEEDS'],may:[]},
+  
     {name:'Seoul Glaze',kcal:361,desc:'Korean style sweet chilli sauce.',contains:['GLUTEN (WHEAT)','SOYA'],may:[]},
+    {name:'Chicken Gyoza',kcal:150,desc:'5 steamed chicken gyoza, served with our signature dipping sauce.',contains:['GLUTEN (WHEAT)','SESAME SEEDS','SOYA'],may:['FISH','CRUSTACEANS','EGGS','MOLLUSCS']},
+    {name:'Shrimp Gyoza',kcal:197,desc:'4 steamed shrimp gyoza, served with our signature dipping sauce.',contains:['GLUTEN (WHEAT)','CRUSTACEANS','SOYA','SESAME SEEDS'],may:['PEANUTS','NUTS']},
+    {name:'Vegetable Gyoza',kcal:125,desc:'4 steamed veggie gyoza, served with our signature dipping sauce.',contains:['GLUTEN (WHEAT)','SOYA','SESAME SEEDS'],may:[]},
+    {name:'Buchu (Chive) Jeon',kcal:158,desc:'3 pcs of crispy Korean pancake with fresh chives and a savoury flavour.',contains:['GLUTEN (WHEAT)','SOYA'],may:['CRUSTACEANS','EGGS','FISH','NUTS','MILK','SESAME SEEDS','SULPHUR DIOXIDE','MOLLUSCS']},
+    {name:'Kimchi Jeon',kcal:175,desc:'3 pcs of crispy Korean pancake with tangy, lightly spicy kimchi.',contains:['GLUTEN (WHEAT)','SOYA'],may:['CRUSTACEANS','EGGS','FISH','NUTS','MILK','SESAME SEEDS','SULPHUR DIOXIDE','MOLLUSCS']},
+  
   ],
 };
 
